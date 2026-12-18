@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Airfryer Cero Azúcar | 250 Recetas Rápidas Saladas y Postres Sin Azúcar</title>
+  <meta name="description" content="App interactiva con 250 recetas saladas y postres dulces sin azúcar en airfryer, diseñadas para disfrutar en casa con tranquilidad." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#F7F3EA',
+            linen: '#EFEBE3',
+            sage: '#174D3A',
+            sagedark: '#113B2C',
+            mint: '#E3EFE8',
+            peach: '#F5E4CE',
+            ink: '#262A27',
+            stone: '#575B57',
+            hairline: '#E7E2D8'
+          },
+          fontFamily: {
+            display: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background-color: #F7F3EA;
+      color: #262A27;
+    }
+    .font-display { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; letter-spacing: -0.025em; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+
+    @keyframes gentle-kenburns {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.035); }
+      100% { transform: scale(1); }
+    }
+    .kitchen-motion-loop {
+      animation: gentle-kenburns 16s ease-in-out infinite;
+    }
+
+    .benefit-card-lift {
+      transition:
+        transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+        box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1),
+        border-color 200ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .benefit-card-lift:hover {
+      transform: translateY(-4px);
+      border-color: #D2CBBF;
+      box-shadow: 0 12px 26px -14px rgba(23, 77, 58, 0.14);
+    }
+
+    .recipe-card-lift {
+      transition:
+        transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+        box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1),
+        border-color 200ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .recipe-card-lift:hover {
+      transform: translateY(-5px);
+      border-color: #D2CBBF;
+      box-shadow: 0 16px 32px -16px rgba(23, 77, 58, 0.16);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1), transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .kitchen-motion-loop { animation: none; }
+      .benefit-card-lift, .recipe-card-lift { transition: none; }
+      .benefit-card-lift:hover, .recipe-card-lift:hover { transform: none; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+    }
+  </style>
+</head>
+<body class="bg-[#F7F3EA] text-[#262A27] antialiased">
+
+  <!-- TOP BAR DE 3 ZONAS -->
+  <header class="w-full border-b border-[#E7E2D8] bg-[#FFFFFF]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between gap-8">
+      <a href="#inicio" class="font-display text-xl sm:text-2xl font-bold tracking-tight text-[#174D3A] whitespace-nowrap shrink-0">
+        Airfryer Cero Azúcar
+      </a>
+
+      <nav aria-label="Navegación principal" class="hidden md:flex items-center gap-7 text-sm font-medium text-[#575B57]">
+        <a href="#como-funciona" class="hover:text-[#174D3A] transition-colors whitespace-nowrap shrink-0">Cómo funciona</a>
+        <a href="#recetas" class="hover:text-[#174D3A] transition-colors whitespace-nowrap shrink-0">Recetas</a>
+        <a href="#testimonios" class="hover:text-[#174D3A] transition-colors whitespace-nowrap shrink-0">Experiencias</a>
+        <a href="#preguntas" class="hover:text-[#174D3A] transition-colors whitespace-nowrap shrink-0">Preguntas</a>
+      </nav>
+
+      <div class="shrink-0">
+        <a href="#oferta" class="inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold text-white bg-[#174D3A] hover:bg-[#113B2C] rounded-xl transition-colors whitespace-nowrap shrink-0">
+          Ver acceso
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <!-- HERO + MINI VSL -->
+    <section class="max-w-5xl mx-auto px-4 sm:px-6 pt-10 pb-16 md:pt-14 md:pb-20 text-center">
+      <p class="text-xs sm:text-sm font-semibold text-[#174D3A] tracking-wide mb-4">
+        App interactiva para casa · 250 recetas saladas y postres sin azúcar
+      </p>
+
+      <h1 class="font-display font-extrabold text-[#262A27] leading-[1.1] tracking-tight mx-auto max-w-3xl mb-5" style="font-size: clamp(2.15rem, 4.4vw, 3.55rem); text-wrap: balance;">
+        Volver a disfrutar la mesa sin miedo: <span class="text-[#174D3A]">250 recetas rápidas</span> en tu Airfryer
+      </h1>
+
+      <p class="text-base sm:text-lg text-[#575B57] max-w-2xl mx-auto leading-relaxed mb-9">
+        Platos principales jugosos y postres dulces sin azúcar añadida ni harinas que disparen tu glucosa, pensados para cocinar en menos de 15 minutos con ingredientes simples de casa.
+      </p>
+
+      <!-- CONTENEDOR RESPONSIVO PARA VIDEO / VSL -->
+      <div class="max-w-3xl mx-auto relative">
+        <div aria-hidden="true" class="hidden sm:block absolute -top-5 -right-5 w-28 h-28 rounded-full bg-[#F5E4CE]"></div>
+        <div aria-hidden="true" class="hidden sm:block absolute bottom-16 -left-5 w-24 h-24 rounded-3xl bg-[#E3EFE8]"></div>
+
+        <div class="relative bg-[#FFFFFF] p-2 sm:p-3 rounded-3xl border border-[#E7E2D8] shadow-[0_14px_40px_-18px_rgba(23,77,58,0.14)]">
+          <div id="vsl-container" class="relative aspect-video w-full overflow-hidden rounded-2xl bg-[#262A27]">
+            <img
+              src="/src/assets/images/vsl_kitchen_poster_1796579621544.jpg"
+              alt="Cocina luminosa en casa con freidora de aire e ingredientes frescos"
+              class="w-full h-full object-cover kitchen-motion-loop"
+              onerror="this.style.display='none'"
+            />
+            <div id="vsl-overlay" class="absolute inset-0 bg-gradient-to-t from-[#1A2420]/80 via-[#1A2420]/30 to-[#1A2420]/15 flex flex-col items-center justify-center p-6 text-white">
+              <button id="vsl-play-btn" type="button" aria-label="Ver presentación de 3 minutos" class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-[#174D3A] hover:bg-[#113B2C] text-white flex items-center justify-center shadow-lg transition-transform duration-200 hover:scale-105 cursor-pointer">
+                <svg class="w-8 h-8 ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              </button>
+              <p class="mt-4 font-semibold text-base sm:text-lg text-white">Mira cómo funciona en 3 minutos</p>
+              <p class="mt-1 text-xs sm:text-sm text-[#F7F3EA]/90">Cocina real en casa, sin azúcar añadida ni comidas aburridas</p>
+            </div>
+          </div>
+        </div>
+
+        <p class="mt-4 text-xs sm:text-sm text-[#575B57]">
+          Activa el sonido para ver cómo organizamos tus comidas de toda la semana.
+        </p>
+
+        <div class="mt-8 flex flex-col items-center">
+          <a id="cakto-hero-checkout-btn" href="https://pay.cakto.com.br/hjbpkbo_1463774" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-full sm:w-auto px-8 py-4 text-base sm:text-lg font-semibold text-white bg-[#174D3A] hover:bg-[#113B2C] rounded-2xl shadow-[0_10px_24px_-8px_rgba(23,77,58,0.4)] transition-all duration-200 hover:-translate-y-0.5">
+            Quiero cocinar sin picos de glucosa
+          </a>
+          <p class="mt-3 text-xs sm:text-sm text-[#575B57] tabular-nums">
+            Acceso inmediato en tu celular · Pago único de $9.90 USD · 7 días de garantía
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- MECANISMO COTIDIANO + COCINA REAL EN CASA -->
+    <section id="como-funciona" class="bg-[#FFFFFF] border-y border-[#E7E2D8] py-16 md:py-20 px-4 sm:px-6">
+      <div class="max-w-5xl mx-auto grid md:grid-cols-12 gap-10 lg:gap-12 items-stretch reveal">
+        <div class="md:col-span-6 flex flex-col justify-center">
+          <p class="text-xs sm:text-sm font-semibold text-[#174D3A] mb-3">Por qué sí funciona en la vida diaria</p>
+          <h2 class="font-display text-2xl sm:text-3xl md:text-[2.15rem] font-bold text-[#262A27] leading-tight mb-5" style="text-wrap: balance;">
+            Cuidarte no debería sentirse como un castigo en la mesa
+          </h2>
+          <p class="text-base text-[#575B57] leading-relaxed mb-4">
+            Muchas personas abandonan sus planes alimenticios porque terminan comiendo platos sin gracia o comprando productos "light" que esconden almidones y terminan alterando su azúcar igual.
+          </p>
+          <p class="text-base text-[#575B57] leading-relaxed mb-6">
+            Al cocinar recetas <strong class="font-semibold text-[#262A27]">sin azúcar añadida y bajas en carbohidratos simples en tu Airfryer</strong>, cortas de raíz el disparador de los picos después de comer. Disfrutas texturas crujientes y dulces caseros mientras tu cuerpo mantiene su calma natural.
+          </p>
+
+          <div class="bg-[#F7F3EA] border border-[#E7E2D8] rounded-2xl p-5">
+            <p class="font-semibold text-sm sm:text-base text-[#174D3A] mb-1">Lo notas desde las primeras comidas en casa</p>
+            <p class="text-sm text-[#575B57] leading-relaxed">
+              Almuerzos más livianos, tardes sin ese cansancio pesado y mucha más tranquilidad al revisar tus controles diarios.
+            </p>
+          </div>
+        </div>
+
+        <div class="md:col-span-6 flex flex-col relative">
+          <div aria-hidden="true" class="hidden sm:block absolute -top-4 -right-4 w-24 h-24 rounded-full bg-[#F5E4CE]"></div>
+          <div aria-hidden="true" class="hidden sm:block absolute -bottom-4 -left-4 w-20 h-20 rounded-3xl bg-[#E3EFE8]"></div>
+
+          <div class="relative flex-1 rounded-3xl overflow-hidden border border-[#E7E2D8] bg-[#F7F3EA] flex flex-col shadow-[0_12px_32px_-18px_rgba(23,77,58,0.14)]">
+            <div class="relative flex-1 min-h-[280px] overflow-hidden bg-[#EFEBE3]">
+              <img
+                src="/src/assets/images/hero_kitchen_woman_1796579622035.jpg"
+                alt="Mujer sonriendo en su cocina luminosa sirviendo pollo crujiente recién hecho en airfryer"
+                class="w-full h-full object-cover"
+                onerror="this.style.display='none'"
+              />
+            </div>
+            <div class="bg-[#F7F3EA] border-t border-[#E7E2D8] px-5 py-3.5 text-xs sm:text-sm text-[#575B57]">
+              Recetas prácticas probadas en cocinas reales, pensadas para compartir en familia.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISTA PREVIA DE LA APP CON TEMPORIZADOR -->
+    <section class="max-w-5xl mx-auto py-16 px-4 sm:px-6">
+      <div class="bg-[#FFFFFF] border border-[#E7E2D8] rounded-3xl p-6 sm:p-10 grid md:grid-cols-12 gap-8 items-center shadow-[0_12px_30px_-18px_rgba(23,77,58,0.1)] reveal">
+        <div class="md:col-span-6">
+          <p class="text-xs sm:text-sm font-semibold text-[#174D3A] mb-2">Así se siente la App en tu cocina</p>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-[#262A27] leading-tight mb-4" style="text-wrap: balance;">
+            Clara, ordenada y con temporizador incluido
+          </h2>
+          <p class="text-sm sm:text-base text-[#575B57] leading-relaxed mb-6">
+            Olvídate de buscar entre decenas de hojas sueltas o PDFs difíciles de leer en el celular. Abres la App, eliges la categoría del momento y cocinas paso a paso con el reloj integrado.
+          </p>
+
+          <div id="app-tabs" class="inline-flex flex-wrap gap-2">
+            <button type="button" data-tab="almuerzos" class="app-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium border bg-[#174D3A] text-white border-[#174D3A] cursor-pointer">Almuerzos</button>
+            <button type="button" data-tab="postres" class="app-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium border bg-[#FFFFFF] text-[#262A27] border-[#E7E2D8] hover:border-[#174D3A]/40 cursor-pointer">Postres</button>
+            <button type="button" data-tab="desayunos" class="app-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium border bg-[#FFFFFF] text-[#262A27] border-[#E7E2D8] hover:border-[#174D3A]/40 cursor-pointer">Desayunos</button>
+          </div>
+        </div>
+
+        <div class="md:col-span-6">
+          <div class="bg-[#F7F3EA] border border-[#E7E2D8] rounded-2xl p-6">
+            <div class="flex items-center justify-between gap-4 text-xs text-[#575B57] pb-4 border-b border-[#E7E2D8]">
+              <span id="app-tab-meta" class="font-semibold text-[#174D3A]">Almuerzos · 110 recetas</span>
+              <span id="app-tab-temp" class="tabular-nums">190 °C · Airfryer</span>
+            </div>
+            <div class="py-5">
+              <h3 id="app-tab-title" class="font-display text-xl font-bold text-[#262A27]">Muslos dorados al romero y limón</h3>
+              <p id="app-tab-note" class="text-sm text-[#575B57] mt-1">Cero harina · Proteína jugosa en 1 paso</p>
+            </div>
+            <div class="bg-[#FFFFFF] border border-[#E7E2D8] rounded-xl p-4 flex items-center justify-between gap-4">
+              <div>
+                <span class="text-xs text-[#575B57] block">Temporizador de receta</span>
+                <span id="timer-display" class="font-display text-3xl font-bold text-[#262A27] tabular-nums">14:00</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <button id="timer-toggle" type="button" class="px-4 py-2.5 rounded-xl bg-[#174D3A] hover:bg-[#113B2C] text-white text-xs sm:text-sm font-semibold transition-colors cursor-pointer">
+                  Iniciar
+                </button>
+                <button id="timer-reset" type="button" class="px-3 py-2.5 rounded-xl border border-[#E7E2D8] bg-[#FFFFFF] text-[#575B57] hover:text-[#262A27] text-xs font-medium cursor-pointer">
+                  Reiniciar
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LOS 10 BENEFICIOS COTIDIANOS -->
+    <section class="max-w-5xl mx-auto py-12 md:py-16 px-4 sm:px-6">
+      <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+        <p class="text-xs sm:text-sm font-semibold text-[#174D3A] mb-2">Pensado para tu día a día</p>
+        <h2 class="font-display text-2xl sm:text-4xl font-bold text-[#262A27] leading-tight mb-3" style="text-wrap: balance;">
+          10 razones por las que esta App te devuelve la tranquilidad al comer
+        </h2>
+        <p class="text-base text-[#575B57]">Sin reglas complicadas ni ingredientes imposibles: solo cocina casera rica y amigable con tu glucosa.</p>
+      </div>
+
+      <div id="benefits-grid" class="grid md:grid-cols-2 gap-4 sm:gap-5"></div>
+    </section>
+
+    <!-- VITRINA DE RECETAS -->
+    <section id="recetas" class="bg-[#FFFFFF] border-y border-[#E7E2D8] py-16 md:py-20 px-4 sm:px-6">
+      <div class="max-w-5xl mx-auto">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 reveal">
+          <div class="max-w-xl">
+            <p class="text-xs sm:text-sm font-semibold text-[#174D3A] mb-2">Ejemplos reales de la App</p>
+            <h2 class="font-display text-2xl sm:text-4xl font-bold text-[#262A27] leading-tight" style="text-wrap: balance;">
+              Mira lo que puedes preparar hoy mismo en tu cocina
+            </h2>
+          </div>
+
+          <div class="inline-flex flex-wrap items-center gap-2 self-start">
+            <button type="button" data-filter="todas" class="recipe-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium border bg-[#174D3A] text-white border-[#174D3A] cursor-pointer">Todas (4)</button>
+            <button type="button" data-filter="salada" class="recipe-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium border bg-[#FFFFFF] text-[#262A27] border-[#E7E2D8] hover:border-[#174D3A]/40 cursor-pointer">Platos Salados</button>
+            <button type="button" data-filter="postre" class="recipe-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium border bg-[#FFFFFF] text-[#262A27] border-[#E7E2D8] hover:border-[#174D3A]/40 cursor-pointer">Postres Dulces</button>
+          </div>
+        </div>
+
+        <div id="recipes-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 reveal"></div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIOS REALES DE CLIENTES -->
+    <section id="testimonios" class="bg-[#EFEBE3] border-b border-[#E7E2D8] py-16 md:py-20 px-4 sm:px-6">
+      <div class="max-w-5xl mx-auto">
+        <div class="max-w-2xl mb-10 reveal">
+          <p class="text-xs sm:text-sm font-semibold text-[#174D3A] mb-2">Historias en cocinas reales</p>
+          <h2 class="font-display text-2xl sm:text-4xl font-bold text-[#262A27] leading-tight mb-3" style="text-wrap: balance;">
+            Lo que cuentan quienes ya cocinan con la App en casa
+          </h2>
+          <p class="text-sm text-[#575B57] leading-relaxed">
+            Experiencias individuales compartidas con autorización por compradores reales. Cada persona tiene una rutina distinta y los resultados varían según sus hábitos y seguimiento médico.
+          </p>
+        </div>
+
+        <!-- Reemplaza o agrega tarjetas aquí con tus testimonios autorizados -->
+        <div id="testimonials-grid" class="grid md:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- OFERTA + CHECKOUT CAKTO -->
+    <section id="oferta" class="max-w-3xl mx-auto py-16 md:py-20 px-4 sm:px-6">
+      <div class="bg-[#FFFFFF] border border-[#174D3A]/25 rounded-3xl p-7 sm:p-11 shadow-[0_20px_50px_-24px_rgba(23,77,58,0.18)] reveal">
+        <div class="text-center mb-8">
+          <p class="text-xs sm:text-sm font-semibold text-[#174D3A] mb-2">Acceso completo e inmediato</p>
+          <h2 class="font-display text-2xl sm:text-4xl font-bold text-[#262A27] leading-tight mb-3" style="text-wrap: balance;">
+            Tu cocina sin azúcar empieza hoy con “Airfryer Cero Azúcar”
+          </h2>
+          <p class="text-sm sm:text-base text-[#575B57] max-w-lg mx-auto">
+            Úsala desde el navegador de tu celular, tablet o computadora sin instalar aplicaciones pesadas.
+          </p>
+        </div>
+
+        <ul class="max-w-md mx-auto space-y-3.5 mb-8 text-sm sm:text-base text-[#575B57]">
+          <li class="flex items-start gap-3">
+            <span class="mt-1 w-5 h-5 rounded-full bg-[#E3EFE8] text-[#174D3A] flex items-center justify-center shrink-0 text-xs font-bold">✓</span>
+            <span><strong class="font-semibold text-[#262A27]">App interactiva con 250 recetas</strong> (platos salados y postres dulces)</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="mt-1 w-5 h-5 rounded-full bg-[#E3EFE8] text-[#174D3A] flex items-center justify-center shrink-0 text-xs font-bold">✓</span>
+            <span><strong class="font-semibold text-[#262A27]">Temporizador de Airfryer</strong> integrado dentro de cada preparación</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="mt-1 w-5 h-5 rounded-full bg-[#E3EFE8] text-[#174D3A] flex items-center justify-center shrink-0 text-xs font-bold">✓</span>
+            <span><strong class="font-semibold text-[#262A27]">Regalo 1:</strong> Tabla de sustituciones simples para el súper</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="mt-1 w-5 h-5 rounded-full bg-[#E3EFE8] text-[#174D3A] flex items-center justify-center shrink-0 text-xs font-bold">✓</span>
+            <span><strong class="font-semibold text-[#262A27]">Regalo 2:</strong> Guía de desayunos rápidos en 10 minutos</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="mt-1 w-5 h-5 rounded-full bg-[#E3EFE8] text-[#174D3A] flex items-center justify-center shrink-0 text-xs font-bold">✓</span>
+            <span><strong class="font-semibold text-[#262A27]">Acceso vitalicio</strong> con un solo pago, sin cuotas mensuales</span>
+          </li>
+        </ul>
+
+        <div class="bg-[#F7F3EA] border border-[#E7E2D8] rounded-2xl p-6 text-center mb-7">
+          <p class="text-sm text-[#575B57] line-through tabular-nums">Valor habitual: $47.00 USD</p>
+          <p class="text-xs sm:text-sm font-semibold text-[#174D3A] mt-1">Hoy llevas todo por un único pago de:</p>
+          <div class="font-display text-5xl sm:text-6xl font-extrabold text-[#262A27] my-2 tabular-nums">
+            $9.90 <span class="text-lg sm:text-xl font-sans font-medium text-[#575B57]">USD</span>
+          </div>
+          <p class="text-xs text-[#575B57]">Pago único seguro vía Cakto · Conversión automática a tu moneda local</p>
+        </div>
+
+        <a id="cakto-checkout-btn" href="https://pay.cakto.com.br/hjbpkbo_1463774" target="_blank" rel="noopener noreferrer" class="block w-full text-center bg-[#174D3A] hover:bg-[#113B2C] text-white font-semibold text-base sm:text-lg py-4 sm:py-5 px-6 rounded-2xl shadow-[0_12px_28px_-10px_rgba(23,77,58,0.45)] transition-all duration-200 hover:-translate-y-0.5">
+          Sí, quiero acceso a las 250 recetas
+        </a>
+
+        <div class="mt-6 pt-5 border-t border-[#E7E2D8] text-center text-xs sm:text-sm text-[#575B57]">
+          <strong class="font-semibold text-[#262A27]">Garantía tranquila de 7 días:</strong> prueba las recetas en tu casa y, si sientes que no es para ti, te devolvemos el 100% sin rodeos.
+        </div>
+      </div>
+    </section>
+
+    <!-- PREGUNTAS FRECUENTES -->
+    <section id="preguntas" class="max-w-3xl mx-auto pb-16 md:pb-20 px-4 sm:px-6 reveal">
+      <h2 class="font-display text-2xl sm:text-3xl font-bold text-[#262A27] text-center mb-8">
+        Dudas comunes antes de empezar
+      </h2>
+      <div id="faq-list" class="space-y-3"></div>
+    </section>
+  </main>
+
+  <footer class="bg-[#EFEBE3] border-t border-[#E7E2D8] py-10 px-4 sm:px-6 text-center">
+    <div class="max-w-3xl mx-auto">
+      <p class="font-display text-lg font-bold text-[#174D3A] mb-3">Airfryer Cero Azúcar</p>
+      <p class="text-xs text-[#575B57] leading-relaxed max-w-2xl mx-auto">
+        Aviso importante: Este material digital tiene fines estrictamente informativos y culinarios. Las recetas no reemplazan el criterio, diagnóstico ni tratamiento de un profesional de la salud. Consulta siempre con tu médico antes de modificar tu medicación o plan alimenticio.
+      </p>
+      <p class="mt-5 text-xs text-[#575B57]">© 2026 Airfryer Cero Azúcar · Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- MODAL DE RECETA -->
+  <div id="recipe-modal" class="hidden fixed inset-0 z-50 bg-[#262A27]/50 flex items-center justify-center p-4">
+    <div class="bg-[#FFFFFF] border border-[#E7E2D8] rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl">
+      <div class="relative aspect-[16/10] bg-[#EFEBE3]">
+        <img id="modal-img" src="" alt="" class="w-full h-full object-cover" />
+        <button id="modal-close" type="button" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-[#FFFFFF] text-[#262A27] font-bold shadow cursor-pointer">✕</button>
+      </div>
+      <div class="p-6 max-h-[65vh] overflow-y-auto">
+        <p id="modal-meta" class="text-xs font-semibold text-[#174D3A] mb-2 tabular-nums"></p>
+        <h3 id="modal-title" class="font-display text-2xl font-bold text-[#262A27] mb-4"></h3>
+        <h4 class="text-xs font-semibold uppercase tracking-wide text-[#575B57] mb-2">Ingredientes simples</h4>
+        <ul id="modal-ingredients" class="space-y-1.5 text-sm text-[#262A27] mb-4"></ul>
+        <h4 class="text-xs font-semibold uppercase tracking-wide text-[#575B57] mb-2">Preparación en Airfryer</h4>
+        <ol id="modal-steps" class="space-y-2 text-sm text-[#575B57] mb-6"></ol>
+        <a id="modal-cta" href="#oferta" class="block w-full text-center bg-[#174D3A] hover:bg-[#113B2C] text-white font-semibold py-3.5 rounded-xl transition-colors">
+          Desbloquear las 250 recetas
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // CONFIGURACIÓN RÁPIDA (EDITA AQUÍ TU ENLACE DE CAKTO Y VIDEO VSL)
+    // =========================================================================
+    const CONFIG = {
+      CAKTO_CHECKOUT_URL: "https://pay.cakto.com.br/hjbpkbo_1463774",
+      VSL_EMBED_URL: "https://www.youtube.com/embed/uPMbf-QbKiM?rel=0"
+    };
+
+    const checkoutButtons = [
+      document.getElementById("cakto-checkout-btn"),
+      document.getElementById("cakto-hero-checkout-btn")
+    ];
+    checkoutButtons.forEach((btn) => {
+      if (btn) btn.href = CONFIG.CAKTO_CHECKOUT_URL;
+    });
+
+    // VSL handler
+    const vslContainer = document.getElementById("vsl-container");
+    const vslPlayBtn = document.getElementById("vsl-play-btn");
+    if (vslPlayBtn && vslContainer) {
+      vslPlayBtn.addEventListener("click", () => {
+        if (CONFIG.VSL_EMBED_URL) {
+          const joiner = CONFIG.VSL_EMBED_URL.includes("?") ? "&" : "?";
+          vslContainer.innerHTML = `<iframe src="${CONFIG.VSL_EMBED_URL}${joiner}autoplay=1" class="w-full h-full border-0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+        } else {
+          document.getElementById("vsl-overlay").innerHTML = `
+            <div class="max-w-md text-center">
+              <p class="font-display text-xl text-white mb-2">Espacio listo para tu video VSL</p>
+              <p class="text-sm text-[#F7F3EA]/85 mb-4">Pega la URL de YouTube, Vimeo o VTurb en <code>CONFIG.VSL_EMBED_URL</code> al final de este archivo.</p>
+              <a href="#oferta" class="inline-block px-5 py-2.5 rounded-xl bg-[#174D3A] text-white text-sm font-semibold">Ir directo a la oferta</a>
+            </div>
+          `;
+        }
+      });
+    }
+
+    // App Preview Tabs & Timer
+    const TAB_DATA = {
+      almuerzos: { meta: "Almuerzos · 110 recetas", temp: "190 °C · Airfryer", title: "Muslos dorados al romero y limón", note: "Cero harina · Proteína jugosa en 1 paso", minutes: 14 },
+      postres: { meta: "Postres · 85 recetas", temp: "170 °C · Airfryer", title: "Brownie húmedo de cacao puro", note: "Endulzado naturalmente · Sin picos bruscos", minutes: 13 },
+      desayunos: { meta: "Desayunos · 55 recetas", temp: "175 °C · Airfryer", title: "Muffins salados de huevo y espinaca", note: "Listos mientras preparas el café", minutes: 10 }
+    };
+
+    let timerSecs = 14 * 60;
+    let timerInterval = null;
+    let currentTabMinutes = 14;
+    const timerDisplay = document.getElementById("timer-display");
+    const timerToggle = document.getElementById("timer-toggle");
+    const timerReset = document.getElementById("timer-reset");
+
+    function renderTimer() {
+      const m = String(Math.floor(timerSecs / 60)).padStart(2, "0");
+      const s = String(timerSecs % 60).padStart(2, "0");
+      timerDisplay.textContent = `${m}:${s}`;
+    }
+
+    document.querySelectorAll(".app-tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.getAttribute("data-tab");
+        const data = TAB_DATA[key];
+        document.querySelectorAll(".app-tab-btn").forEach((b) => {
+          b.classList.remove("bg-[#174D3A]", "text-white", "border-[#174D3A]");
+          b.classList.add("bg-[#FFFFFF]", "text-[#262A27]", "border-[#E7E2D8]");
+        });
+        btn.classList.add("bg-[#174D3A]", "text-white", "border-[#174D3A]");
+        btn.classList.remove("bg-[#FFFFFF]", "text-[#262A27]", "border-[#E7E2D8]");
+        document.getElementById("app-tab-meta").textContent = data.meta;
+        document.getElementById("app-tab-temp").textContent = data.temp;
+        document.getElementById("app-tab-title").textContent = data.title;
+        document.getElementById("app-tab-note").textContent = data.note;
+        clearInterval(timerInterval);
+        timerInterval = null;
+        timerToggle.textContent = "Iniciar";
+        currentTabMinutes = data.minutes;
+        timerSecs = data.minutes * 60;
+        renderTimer();
+      });
+    });
+
+    timerToggle.addEventListener("click", () => {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        timerToggle.textContent = "Iniciar";
+      } else {
+        timerToggle.textContent = "Pausar";
+        timerInterval = setInterval(() => {
+          if (timerSecs <= 1) {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            timerSecs = 0;
+            timerToggle.textContent = "Iniciar";
+          } else {
+            timerSecs -= 1;
+          }
+          renderTimer();
+        }, 1000);
+      }
+    });
+
+    timerReset.addEventListener("click", () => {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      timerToggle.textContent = "Iniciar";
+      timerSecs = currentTabMinutes * 60;
+      renderTimer();
+    });
+
+    // Benefits
+    const BENEFITS = [
+      ["01", "Comidas estables sin sustos después de comer", "Cada plato está pensado sin azúcares añadidos ni harinas blancas que disparen la glucosa de golpe."],
+      ["02", "Un equilibrio real que se sostiene en el tiempo", "Cuando disfrutas lo que tienes en el plato, cuidarse deja de ser una dieta temporal y se vuelve parte de tu rutina."],
+      ["03", "Postres de verdad para los momentos dulces", "Brownies, cheesecakes y bocaditos tibios hechos en pocos minutos para compartir el café sin culpas."],
+      ["04", "Platos salados dorados y llenos de jugo", "Carnes, pollos, pescados y vegetales con esa textura crujiente que da gusto servir en la mesa."],
+      ["05", "Adiós a la comida aburrida de siempre", "Se acabó repetir solo ensalada y pechuga seca; tienes 250 ideas variadas para no aburrirte nunca."],
+      ["06", "Todo listo en menos de 15 minutos", "Menos tiempo frente a ollas y sartenes, y casi nada que lavar después de almorzar o cenar."],
+      ["07", "Saciedad tranquila entre comidas", "Buenas proteínas y grasas nobles que te dejan satisfecha de verdad, reduciendo las ganas de picotear."],
+      ["08", "Ingredientes sencillos del súper de tu barrio", "Nada de polvos imposibles ni compras costosas: cocinas con alimentos cotidianos fáciles de encontrar."],
+      ["09", "Tardes más livianas y con mejor ánimo", "Al evitar los altibajos bruscos después de comer, desaparece esa pesadez y sueño pesado de media tarde."],
+      ["10", "Una sola comida para toda la familia", "No tendrás que cocinar aparte para ti; tus hijos y tu pareja van a querer repetir del mismo plato."]
+    ];
+
+    document.getElementById("benefits-grid").innerHTML = BENEFITS.map(([num, title, desc]) => `
+      <div class="benefit-card-lift bg-[#FFFFFF] border border-[#E7E2D8] rounded-2xl p-6 flex items-start gap-4 reveal">
+        <span class="font-display text-lg font-bold text-[#174D3A] tabular-nums shrink-0 mt-0.5">${num}.</span>
+        <div>
+          <h3 class="font-bold text-base sm:text-lg text-[#262A27] leading-snug">${title}</h3>
+          <p class="text-sm text-[#575B57] mt-1.5 leading-relaxed">${desc}</p>
+        </div>
+      </div>
+    `).join("");
+
+    // Recipes
+    const RECIPES = [
+      {
+        id: "pollo",
+        cat: "salada",
+        catLabel: "Plato salado",
+        time: 14,
+        temp: 190,
+        title: "Pollo crujiente con parmesano y hierbas",
+        summary: "Tiras jugosas por dentro y doradas por fuera, sin harinas refinadas ni pan rallado.",
+        img: "/src/assets/images/recipe_crispy_chicken_1796579622092.jpg",
+        ingredients: ["300 g de pollo en tiras", "40 g de queso parmesano rallado", "1 cda de harina de almendras", "Romero fresco, ajo y aceite de oliva"],
+        steps: ["Mezcla parmesano, almendra molida y romero.", "Cubre el pollo pincelado con aceite de oliva.", "Cocina en airfryer a 190 °C por 14 minutos."]
+      },
+      {
+        id: "salmon",
+        cat: "salada",
+        catLabel: "Plato salado",
+        time: 10,
+        temp: 185,
+        title: "Salmón tierno al limón y eneldo",
+        summary: "Listo en diez minutos, con bordes dorados, espárragos asados y un toque cítrico fresco.",
+        img: "/src/assets/images/recipe_lemon_salmon_1796579623136.jpg",
+        ingredients: ["2 filetes de salmón fresco", "1 manojo de espárragos verdes", "Rodajas de limón y eneldo fresco", "1 cda de aceite de oliva"],
+        steps: ["Sazona el salmón con sal, pimienta y eneldo.", "Coloca los espárragos alrededor en la cesta.", "Cocina a 185 °C por 10 minutos."]
+      },
+      {
+        id: "brownie",
+        cat: "postre",
+        catLabel: "Postre dulce",
+        time: 13,
+        temp: 170,
+        title: "Brownie intenso de cacao sin culpa",
+        summary: "Centro húmedo de chocolate oscuro y borde firme para acompañar el café de la tarde.",
+        img: "/src/assets/images/recipe_sugarfree_brownie_1796579623275.jpg",
+        ingredients: ["2 huevos", "3 cdas de cacao puro sin azúcar", "3 cdas de eritritol o fruto del monje", "40 g de mantequilla y 3 cdas de harina de almendra"],
+        steps: ["Bate los huevos con el endulzante.", "Agrega cacao, harina de almendra y mantequilla.", "Hornea en airfryer a 170 °C por 13 minutos."]
+      },
+      {
+        id: "cheesecake",
+        cat: "postre",
+        catLabel: "Postre dulce",
+        time: 15,
+        temp: 165,
+        title: "Cheesecake cremoso de vainilla y moras",
+        summary: "Textura suave de pastelería casera con base de almendra tostada y frutos rojos frescos.",
+        img: "/src/assets/images/recipe_vanilla_cheesecake_1796579623547.jpg",
+        ingredients: ["200 g de queso crema natural", "1 huevo y vainilla natural", "2 cdas de eritritol pulverizado", "Base: 3 cdas de almendra molida y mantequilla"],
+        steps: ["Presiona la base en un molde pequeño.", "Bate el queso crema con huevo, vainilla y endulzante.", "Cocina 15 minutos a 165 °C y decora con moras."]
+      }
+    ];
+
+    function renderRecipes(filter) {
+      const list = filter === "todas" ? RECIPES : RECIPES.filter(r => r.cat === filter);
+      document.getElementById("recipes-grid").innerHTML = list.map(r => `
+        <article class="group recipe-card-lift bg-[#F7F3EA] border border-[#E7E2D8] rounded-2xl overflow-hidden flex flex-col">
+          <div class="aspect-[4/3] w-full overflow-hidden bg-[#EFEBE3]">
+            <img src="${r.img}" alt="${r.title}" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]" onerror="this.style.display='none'" />
+          </div>
+          <div class="p-5 flex-1 flex flex-col">
+            <div class="text-xs font-semibold text-[#174D3A] tabular-nums mb-2">${r.catLabel} · ${r.time} min</div>
+            <h3 class="font-display text-lg font-bold text-[#262A27] leading-snug mb-2">${r.title}</h3>
+            <p class="text-xs sm:text-sm text-[#575B57] leading-relaxed mb-4 flex-1">${r.summary}</p>
+            <button type="button" data-recipe="${r.id}" class="open-recipe-btn text-left text-xs sm:text-sm font-semibold text-[#174D3A] hover:text-[#113B2C] transition-colors cursor-pointer">Ver ingredientes y pasos →</button>
+          </div>
+        </article>
+      `).join("");
+
+      document.querySelectorAll(".open-recipe-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const r = RECIPES.find(item => item.id === btn.getAttribute("data-recipe"));
+          if (!r) return;
+          document.getElementById("modal-img").src = r.img;
+          document.getElementById("modal-img").alt = r.title;
+          document.getElementById("modal-meta").textContent = `0 g azúcar añadida · ${r.time} min · ${r.temp} °C`;
+          document.getElementById("modal-title").textContent = r.title;
+          document.getElementById("modal-ingredients").innerHTML = r.ingredients.map(i => `<li>• ${i}</li>`).join("");
+          document.getElementById("modal-steps").innerHTML = r.steps.map((s, idx) => `<li><strong class="text-[#174D3A]">${idx + 1}.</strong> ${s}</li>`).join("");
+          document.getElementById("recipe-modal").classList.remove("hidden");
+        });
+      });
+    }
+
+    renderRecipes("todas");
+    document.querySelectorAll(".recipe-filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".recipe-filter-btn").forEach((b) => {
+          b.classList.remove("bg-[#174D3A]", "text-white", "border-[#174D3A]");
+          b.classList.add("bg-[#FFFFFF]", "text-[#262A27]", "border-[#E7E2D8]");
+        });
+        btn.classList.add("bg-[#174D3A]", "text-white", "border-[#174D3A]");
+        btn.classList.remove("bg-[#FFFFFF]", "text-[#262A27]", "border-[#E7E2D8]");
+        renderRecipes(btn.getAttribute("data-filter"));
+      });
+    });
+
+    const modal = document.getElementById("recipe-modal");
+    document.getElementById("modal-close").addEventListener("click", () => modal.classList.add("hidden"));
+    document.getElementById("modal-cta").addEventListener("click", () => modal.classList.add("hidden"));
+    modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.add("hidden"); });
+
+    // Testimonials
+    const TESTIMONIALS = [
+      {
+        name: "Carmen Morales",
+        location: "Bogotá · Compradora verificada",
+        context: "Cocina para ella y su esposo",
+        before: "Antes sentía que cada cena era repetir lo mismo y terminaba con antojo de algo dulce a las nueve de la noche.",
+        outcome: "Ahora preparamos el salmón o el pollo con parmesano en 14 minutos y los fines de semana hacemos el brownie tibio sin azúcar.",
+        fav: "Brownie intenso en 13 min"
+      },
+      {
+        name: "Roberto Salgado",
+        location: "Guadalajara · Comprador verificado",
+        context: "Usa su airfryer a diario",
+        before: "Llegaba cansado del trabajo y por falta de ideas terminaba pidiendo comida rápida que me dejaba muy pesado.",
+        outcome: "Tener el temporizador dentro de la app y saber exactamente qué ingredientes usar me ahorró muchísimo tiempo en la cocina.",
+        fav: "Pollo crujiente con hierbas"
+      },
+      {
+        name: "Elena Navarro",
+        location: "Madrid · Compradora verificada",
+        context: "Comparte las recetas en familia",
+        before: "Pensé que cuidarme significaba despedirme de las meriendas ricas cuando venían mis nietos a casa.",
+        outcome: "Hicimos juntas el cheesecake de vainilla con moras y nadie notó que no llevaba azúcar. Se volvió nuestro favorito del domingo.",
+        fav: "Cheesecake cremoso de vainilla"
+      }
+    ];
+
+    document.getElementById("testimonials-grid").innerHTML = TESTIMONIALS.map(t => `
+      <div class="bg-[#FFFFFF] border border-[#E7E2D8] rounded-2xl p-6 flex flex-col justify-between reveal">
+        <div>
+          <div class="flex items-center justify-between gap-2 text-xs text-[#575B57] pb-4 mb-4 border-b border-[#E7E2D8]">
+            <span class="font-semibold text-[#174D3A]">Experiencia autorizada</span>
+            <span>${t.context}</span>
+          </div>
+          <p class="text-sm text-[#575B57] leading-relaxed mb-3">“${t.before}”</p>
+          <p class="text-sm font-medium text-[#262A27] leading-relaxed mb-5">“${t.outcome}”</p>
+        </div>
+        <div class="pt-4 border-t border-[#E7E2D8]">
+          <p class="font-semibold text-sm text-[#262A27]">${t.name}</p>
+          <p class="text-xs text-[#575B57] mt-0.5">${t.location}</p>
+          <p class="text-xs text-[#174D3A] font-medium mt-2">Receta favorita: ${t.fav}</p>
+        </div>
+      </div>
+    `).join("");
+
+    // FAQ
+    const FAQS = [
+      ["¿Cómo recibo la App después de hacer el pago?", "Apenas completas tu compra en Cakto, recibes un correo automático con tu enlace de acceso inmediato. La abres directamente desde tu celular, tablet o computadora sin descargar archivos pesados."],
+      ["¿Necesito ingredientes raros o costosos para preparar las recetas?", "Para nada. Todas las recetas fueron pensadas con alimentos frescos y cotidianos que consigues en el mercado o supermercado de tu barrio, además de incluir una tabla simple de sustituciones."],
+      ["¿Sirve para cualquier marca o tamaño de Airfryer?", "Sí. Incluimos temperaturas y rangos de tiempo claros que funcionan en cualquier freidora de aire doméstica, junto con un temporizador práctico integrado dentro de cada receta."],
+      ["¿Es una suscripción mensual o un pago único?", "Es un único pago de $9.90 USD (con conversión automática a tu moneda local al pagar) y conservas acceso vitalicio a las 250 recetas y a los dos bonos incluidos, además de 7 días de garantía."]
+    ];
+
+    document.getElementById("faq-list").innerHTML = FAQS.map(([q, a], idx) => `
+      <div class="bg-[#FFFFFF] border border-[#E7E2D8] rounded-2xl overflow-hidden">
+        <button type="button" class="faq-btn w-full px-5 sm:px-6 py-4 text-left flex items-center justify-between gap-4 cursor-pointer" aria-expanded="${idx === 0}">
+          <span class="font-semibold text-sm sm:text-base text-[#262A27]">${q}</span>
+          <span class="text-[#575B57] text-sm">${idx === 0 ? "−" : "+"}</span>
+        </button>
+        <div class="faq-panel ${idx === 0 ? "" : "hidden"} px-5 sm:px-6 pb-5 text-sm text-[#575B57] leading-relaxed border-t border-[#E7E2D8]/60 pt-3">${a}</div>
+      </div>
+    `).join("");
+
+    document.querySelectorAll(".faq-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const panel = btn.nextElementSibling;
+        const icon = btn.querySelector("span:last-child");
+        const isHidden = panel.classList.contains("hidden");
+        panel.classList.toggle("hidden");
+        btn.setAttribute("aria-expanded", String(isHidden));
+        icon.textContent = isHidden ? "−" : "+";
+      });
+    });
+
+    // Gentle IntersectionObserver reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+  </script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+  --color-cream: #F7F3EA;
+  --color-linen: #EFEBE3;
+  --color-warm-white: #FFFFFF;
+  --color-sage: #174D3A;
+  --color-sage-dark: #113B2C;
+  --color-mint: #E3EFE8;
+  --color-peach: #F5E4CE;
+  --color-ink: #262A27;
+  --color-stone: #575B57;
+  --color-hairline: #E7E2D8;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #F7F3EA;
+    color: #262A27;
+  }
+
+  h1, h2, h3.font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+  }
+}
+
+@keyframes gentle-kenburns {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.035);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.kitchen-motion-loop {
+  animation: gentle-kenburns 16s ease-in-out infinite;
+}
+
+.benefit-card-lift {
+  transition:
+    transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.benefit-card-lift:hover {
+  transform: translateY(-4px);
+  border-color: #D2CBBF;
+  box-shadow: 0 12px 26px -14px rgba(23, 77, 58, 0.14);
+}
+
+.recipe-card-lift {
+  transition:
+    transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.recipe-card-lift:hover {
+  transform: translateY(-5px);
+  border-color: #D2CBBF;
+  box-shadow: 0 16px 32px -16px rgba(23, 77, 58, 0.16);
+}
+
+.fade-in-section {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 550ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 550ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.fade-in-section.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kitchen-motion-loop {
+    animation: none;
+  }
+  .benefit-card-lift,
+  .recipe-card-lift {
+    transition: none;
+  }
+  .benefit-card-lift:hover,
+  .recipe-card-lift:hover {
+    transform: none;
+  }
+  .fade-in-section {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+

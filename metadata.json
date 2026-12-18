@@ -1,0 +1,8 @@
+{
+  "name": "Landing page Airfryer Cero Azúcar",
+  "description": "App interactiva con 250 recetas saladas y postres dulces sin azúcar en airfryer, diseñadas para disfrutar en casa con tranquilidad.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
